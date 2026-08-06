@@ -970,6 +970,22 @@ h1, h2, h3, h4 {
   opacity: 0.6;
 }
 
+.footer__credit {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  opacity: 0.45;
+}
+.footer__credit a {
+  transition: color var(--transition);
+}
+.footer__credit a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
 /* ============================================
    Loading / states
    ============================================ */
