@@ -1,12 +1,12 @@
 [
   {
     "id": 5,
-    "title": "Roll the Dice",
-    "description": "Every Saturday morning your order comes with a roll of the dice — ρίξε το ζάρι and win something good. Land a 6 for a cookie on us, a 5 to size up to a large, a 4 or 2 for 20% off your next drink, and double sixes for a coffee on the house.",
+    "title": "Ρίξε το ζάρι",
+    "description": "Κάθε Σάββατο πρωί, με την παραγγελία σου ρίχνεις το ζάρι και κερδίζεις! Με 6 κερνάμε ένα μπισκότο, με 5 αναβαθμίζεις το ρόφημά σου σε μεγάλο μέγεθος, με 4 ή 2 κερδίζεις 20% έκπτωση στο επόμενο ρόφημα, και με διπλές εξάρες κερνάμε καφέ.",
     "image": "img/roll-the-dice.jpg",
     "poster": true,
     "recurring": {
-      "label": "Every Saturday",
+      "label": "Κάθε Σάββατο",
       "time": "11:00–13:00",
       "start": "2026-07-11",
       "end": null
@@ -15,28 +15,28 @@
   {
     "id": 1,
     "title": "Bazaar × anotherantz",
-    "description": "A summer bazaar with anotherantz (<a href='https://www.instagram.com/_.anotherantz._/' target='_blank' rel='noopener noreferrer'>@_.anotherantz._</a>) — handmade pieces spread across the shop, a freddo in hand, and a slow afternoon of browsing with friends.",
+    "description": "Ένα καλοκαιρινό bazaar με το anotherantz (<a href='https://www.instagram.com/_.anotherantz._/' target='_blank' rel='noopener noreferrer'>@_.anotherantz._</a>) — χειροποίητες δημιουργίες σε όλο το μαγαζί, freddo στο χέρι και ένα χαλαρό απόγευμα με φίλους.",
     "image": "img/drinks-bench.jpg",
     "date": "2026-06-26"
   },
   {
     "id": 2,
     "title": "Bazaar × Label Done",
-    "description": "We handed the racks over to Label Done (<a href='https://www.instagram.com/mylabeldone/' target='_blank' rel='noopener noreferrer'>@mylabeldone</a>) for the day — prints, pieces and finds all around the shop. We also ran a giveaway: a Label Done tee and a big bag of Cafeistas coffee went home with two lucky regulars.",
+    "description": "Για μία ημέρα, τα ράφια μας γέμισαν με δημιουργίες της Label Done (<a href='https://www.instagram.com/mylabeldone/' target='_blank' rel='noopener noreferrer'>@mylabeldone</a>). Κάναμε επίσης έναν διαγωνισμό: δύο τυχεροί πελάτες μας κέρδισαν ένα μπλουζάκι Label Done και μια μεγάλη συσκευασία καφέ Cafeistas.",
     "image": "img/label_down.jpeg",
     "date": "2026-06-06"
   },
   {
     "id": 3,
-    "title": "Masquerade Party",
-    "description": "Carnival season, τσέρι-style. Masks on, music up — we turned the shop into a masquerade for one night of costumes, coffee and good company.",
+    "title": "Αποκριάτικο πάρτι",
+    "description": "Απόκριες, όπως μόνο το τσέρι ξέρει. Μάσκες, μουσική, μεταμφιέσεις, καφές και καλή παρέα για μια ξεχωριστή βραδιά.",
     "image": "img/storefront.jpg",
     "date": "2026-02-21"
   },
   {
     "id": 4,
-    "title": "A Heart with Every Cup",
-    "description": "This Valentine's, every coffee came with a little something extra — a heart-shaped treat on the house, handed over with your cup. Our sweet way of saying we love having you here.",
+    "title": "Μια καρδιά με κάθε καφέ",
+    "description": "Την ημέρα του Αγίου Βαλεντίνου, κάθε καφές συνοδευόταν από ένα μικρό γλυκό σε σχήμα καρδιάς, κερασμένο από εμάς. Ο δικός μας γλυκός τρόπος να σας πούμε πόσο χαιρόμαστε που είστε εδώ.",
     "image": "img/cherry-cup.jpg",
     "date": "2026-02-14"
   }
