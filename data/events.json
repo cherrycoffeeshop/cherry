@@ -9,35 +9,46 @@
       "label": "Κάθε Σάββατο",
       "time": "11:00–13:00",
       "start": "2026-07-11",
-      "end": null
-    }
+      "end": null,
+      "label_en": "Every Saturday"
+    },
+    "title_en": "Roll the dice",
+    "description_en": "Every Saturday morning, roll the dice with your order and win! Roll a 6 for a free cookie, a 5 for a large-size upgrade, a 4 or 2 for 20% off your next drink, and double sixes for a coffee on us."
   },
   {
     "id": 1,
     "title": "Bazaar × anotherantz",
     "description": "Ένα καλοκαιρινό bazaar με το anotherantz (<a href='https://www.instagram.com/_.anotherantz._/' target='_blank' rel='noopener noreferrer'>@_.anotherantz._</a>) — χειροποίητες δημιουργίες σε όλο το μαγαζί, freddo στο χέρι και ένα χαλαρό απόγευμα με φίλους.",
     "image": "img/drinks-bench.jpg",
-    "date": "2026-06-26"
+    "date": "2026-06-26",
+    "title_en": "Bazaar × anotherantz",
+    "description_en": "A summer bazaar with anotherantz (<a href='https://www.instagram.com/_.anotherantz._/' target='_blank' rel='noopener noreferrer'>@_.anotherantz._</a>) — handmade creations throughout the shop, a freddo in hand and a relaxed afternoon with friends."
   },
   {
     "id": 2,
     "title": "Bazaar × Label Done",
     "description": "Για μία ημέρα, τα ράφια μας γέμισαν με δημιουργίες της Label Done (<a href='https://www.instagram.com/mylabeldone/' target='_blank' rel='noopener noreferrer'>@mylabeldone</a>). Κάναμε επίσης έναν διαγωνισμό: δύο τυχεροί πελάτες μας κέρδισαν ένα μπλουζάκι Label Done και μια μεγάλη συσκευασία καφέ Cafeistas.",
     "image": "img/label_down.jpeg",
-    "date": "2026-06-06"
+    "date": "2026-06-06",
+    "title_en": "Bazaar × Label Done",
+    "description_en": "For one day, our shelves were filled with creations by Label Done (<a href='https://www.instagram.com/mylabeldone/' target='_blank' rel='noopener noreferrer'>@mylabeldone</a>). We also ran a giveaway: two lucky customers won a Label Done T-shirt and a large pack of Cafeistas coffee."
   },
   {
     "id": 3,
     "title": "Αποκριάτικο πάρτι",
     "description": "Απόκριες, όπως μόνο το τσέρι ξέρει. Μάσκες, μουσική, μεταμφιέσεις, καφές και καλή παρέα για μια ξεχωριστή βραδιά.",
     "image": "img/storefront.jpg",
-    "date": "2026-02-21"
+    "date": "2026-02-21",
+    "title_en": "Carnival party",
+    "description_en": "Carnival, the Cherry way. Masks, music, costumes, coffee and great company for a special evening."
   },
   {
     "id": 4,
     "title": "Μια καρδιά με κάθε καφέ",
     "description": "Την ημέρα του Αγίου Βαλεντίνου, κάθε καφές συνοδευόταν από ένα μικρό γλυκό σε σχήμα καρδιάς, κερασμένο από εμάς. Ο δικός μας γλυκός τρόπος να σας πούμε πόσο χαιρόμαστε που είστε εδώ.",
     "image": "img/cherry-cup.jpg",
-    "date": "2026-02-14"
+    "date": "2026-02-14",
+    "title_en": "A heart with every coffee",
+    "description_en": "On Valentine's Day, every coffee came with a little heart-shaped sweet, on us. Our sweet way to say how happy we are that you're here."
   }
 ]
