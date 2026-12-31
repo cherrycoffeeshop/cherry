@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261231-refresh" />
 </head>
 <body>
 
@@ -46,22 +46,22 @@
           <span class="hero__cherry">Cherry</span>
           <span class="hero__tseri" aria-hidden="true">τσέρι</span>
         </h1>
-        <p class="hero__subtitle">Καλός καφές, ζεστή ατμόσφαιρα και ένας χώρος που νιώθεις δικό σου.</p>
+        <p class="hero__subtitle">Specialty coffee, νόστιμες μπουκιές και μια μικρή γωνιά της γειτονιάς στη Φορμίωνος.</p>
         <div class="hero__actions">
           <a href="contact.html" class="btn btn-primary">Επισκεφθείτε μας</a>
-          <a href="#events" class="btn btn-ghost">Δείτε τι συμβαίνει →</a>
+          <a href="#coffee" class="btn btn-ghost">Καφές &amp; γεύσεις →</a>
         </div>
       </div>
     </div>
     <div class="hero__panel hero__panel--photo">
       <div class="hero__slides" aria-hidden="true">
-        <img src="img/cherry-cup.jpg" alt="" />
+        <img src="img/coffee-latte.webp" alt="" fetchpriority="high" />
         <img src="img/drinks-bench.jpg" alt="" />
-        <img src="img/storefront.jpg" alt="" />
+        <img src="img/cherry-evening.webp" alt="" />
       </div>
       <span class="hero__chip" aria-hidden="true">τσέρι</span>
     </div>
-    <a class="hero__scroll" href="#events" aria-label="Κύλιση στις εκδηλώσεις">↓</a>
+    <a class="hero__scroll" href="#coffee" aria-label="Κύλιση στον καφέ και τις γεύσεις">↓</a>
   </header>
 
   <div class="ticker" aria-hidden="true">
@@ -71,12 +71,36 @@
     </div>
   </div>
 
+  <section class="taste-section" id="coffee">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Blossom Blends &amp; Bites</p>
+        <h2 class="section-title">Ο καφές και οι γεύσεις μας</h2>
+        <p class="section-subtitle">Για τον πρώτο καφέ, μια στάση στη γειτονιά ή κάτι νόστιμο στο χέρι.</p>
+      </div>
+      <div class="taste-grid">
+        <article class="taste-card">
+          <img src="img/iced-coffee.webp" alt="Παγωμένος καφές με πάγο σε ποτήρι" loading="lazy" decoding="async">
+          <div class="taste-card__body"><h3>Specialty coffee</h3><p>Espresso, freddo, cappuccino, hand brew και matcha — για κάθε στιγμή της ημέρας.</p></div>
+        </article>
+        <article class="taste-card">
+          <img src="img/focaccia-latte.webp" alt="Focaccia και καφές στο χέρι" loading="lazy" decoding="async">
+          <div class="taste-card__body"><h3>Αλμυρές μπουκιές</h3><p>Focaccia και άλλες αλμυρές επιλογές για το πρωινό ή ένα μικρό διάλειμμα.</p></div>
+        </article>
+        <article class="taste-card">
+          <img src="img/fresh-cookies.webp" alt="Cookies σε ταψιά" loading="lazy" decoding="async">
+          <div class="taste-card__body"><h3>Κάτι γλυκό</h3><p>Cookies, banana bread και carrot cake — αγαπημένες γεύσεις μαζί με τον καφέ σου.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="events-section" id="events">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Εκδηλώσεις</p>
         <h2 class="section-title">Πάντα κάτι ετοιμάζουμε</h2>
-        <p class="section-subtitle">Open mic, δημιουργικά εργαστήρια και χαλαρά πρωινά — δείτε τι συμβαίνει στο Cherry.</p>
+        <p class="section-subtitle">Συναντήσεις, bazaar, συνεργασίες και μικρές αφορμές να βρεθούμε μαζί.</p>
       </div>
       <div class="events-grid" id="upcoming-events-grid">
         <!-- Populated by main.js -->
@@ -92,32 +116,32 @@
       <div class="section-head">
         <p class="eyebrow">Ο χώρος μας</p>
         <h2 class="section-title">Κάθε γωνιά έχει τη δική της ιστορία</h2>
-        <p class="section-subtitle">Μωσαϊκό, κρεμαστά φυτά και τα δικά μας προϊόντα — μια ματιά στο τσέρι.</p>
+        <p class="section-subtitle">Ένα μικρό μαγαζί με φυτά, τέχνη, καφέ και ανθρώπους που δίνουν ζωή στη γειτονιά.</p>
       </div>
       <div class="gallery-grid">
         <figure class="gallery-grid__item">
-          <img src="img/drinks-bench.jpg" alt="Freddo, matcha και ένα κομμάτι κέικ στο παγκάκι έξω από το Cherry" loading="lazy">
+          <img src="img/cherry-friends.webp" alt="Φίλοι σε μια ηλιόλουστη στιγμή έξω από το Cherry" loading="lazy" decoding="async">
+          <figcaption>Οι άνθρωποι του Cherry</figcaption>
+        </figure>
+        <figure class="gallery-grid__item">
+          <img src="img/cherry-interior.webp" alt="Ο πάγκος, η βιτρίνα με γλυκά και το φωτεινό σήμα του Cherry" loading="lazy" decoding="async">
+          <figcaption>Μια ματιά στο εσωτερικό</figcaption>
+        </figure>
+        <figure class="gallery-grid__item">
+          <img src="img/cherry-evening.webp" alt="Η φωτισμένη πρόσοψη του Cherry στη Φορμίωνος" loading="lazy" decoding="async">
+          <figcaption>Βράδυ στη Φορμίωνος</figcaption>
+        </figure>
+        <figure class="gallery-grid__item">
+          <img src="img/drinks-bench.jpg" alt="Freddo, matcha και ένα κομμάτι κέικ στο παγκάκι έξω από το Cherry" loading="lazy" decoding="async">
           <figcaption>Freddo και κέικ στο παγκάκι</figcaption>
         </figure>
         <figure class="gallery-grid__item">
-          <img src="img/cherry-cup.jpg" alt="Ποτήρι τσέρι μπροστά από κάδρα" loading="lazy">
-          <figcaption>τσέρι, στο χέρι</figcaption>
+          <img src="img/cherry-neighbourhood.webp" alt="Στιγμές έξω από το μαγαζί κάτω από τα δέντρα" loading="lazy" decoding="async">
+          <figcaption>Η γειτονιά μας</figcaption>
         </figure>
         <figure class="gallery-grid__item">
-          <img src="img/pastry-case.jpg" alt="Η βιτρίνα με banana bread, carrot cake και τα γλυκά της ημέρας" loading="lazy">
-          <figcaption>Banana bread και τα γλυκά της ημέρας</figcaption>
-        </figure>
-        <figure class="gallery-grid__item">
-          <img src="img/corner-shelf.jpg" alt="Γωνιά με μωσαϊκό, φυτά, έντυπα και προϊόντα" loading="lazy">
+          <img src="img/corner-shelf.jpg" alt="Γωνιά με μωσαϊκό, φυτά, έντυπα και προϊόντα" loading="lazy" decoding="async">
           <figcaption>Φυτά, έντυπα και τα προϊόντα μας</figcaption>
-        </figure>
-        <figure class="gallery-grid__item">
-          <img src="img/menu-board.jpg" alt="Ο κατάλογος του Cherry: από freddo μέχρι καφέ φίλτρου, βρώμη και ελληνικό" loading="lazy">
-          <figcaption>Ο κατάλογός μας</figcaption>
-        </figure>
-        <figure class="gallery-grid__item">
-          <img src="img/storefront.jpg" alt="Η βιτρίνα του Cherry στη Φορμίωνος" loading="lazy">
-          <figcaption>Βρείτε μας στη Φορμίωνος</figcaption>
         </figure>
       </div>
       <div class="btn-center">
@@ -163,6 +187,6 @@
     <span class="lightbox__counter" aria-hidden="true"></span>
   </div>
 
-  <script src="main.js?v=20261231-pangrati"></script>
+  <script src="main.js?v=20261231-refresh"></script>
 </body>
 </html>
