@@ -3,6 +3,14 @@
 
 /* Language switch: in-place translation, no page reload or tracking calls. */
 const english = {
+  "Μικρές στιγμές στο Cherry": "Little moments at Cherry",
+  "Πίσω από τον πάγκο": "Behind the counter",
+  "Στιγμές στη γειτονιά": "Around the neighbourhood",
+  "Μια δροσερή στιγμή": "A refreshing moment",
+  "Βίντεο: Πίσω από τον πάγκο": "Video: Behind the counter",
+  "Βίντεο: Στιγμές στη γειτονιά": "Video: Around the neighbourhood",
+  "Βίντεο: Μια δροσερή στιγμή": "Video: A refreshing moment",
+
   "Specialty coffee, νόστιμες μπουκιές και μια μικρή γωνιά της γειτονιάς στη Φορμίωνος.": "Specialty coffee, tasty bites and a little neighbourhood spot on Formionos Street.",
   "Καφές & γεύσεις →": "Coffee & bites →",
   "Κύλιση στον καφέ και τις γεύσεις": "Scroll to coffee and bites",

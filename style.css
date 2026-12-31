@@ -1182,3 +1182,15 @@ h1, h2, h3, h4 {
   .moments-grid img { max-height: 480px; }
   .gallery-section, .events-section { padding: 3.5rem 0; }
 }
+
+/* Short films: native playback, no autoplay or eager video downloads. */
+.motion-section { padding: clamp(3rem, 7vw, 6rem) 0; background: var(--cream-deep); scroll-margin-top: 90px; }
+.motion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); max-width: 930px; margin-inline: auto; }
+.motion-card { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--radius-md); background: var(--paper); box-shadow: var(--shadow-sm); }
+.motion-card video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; background: var(--ink); }
+.motion-card figcaption { padding: 1.05rem 1rem; text-align: center; color: var(--teal-deep); font-weight: 600; }
+@media (max-width: 640px) {
+  .motion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .motion-card figcaption { padding: .8rem .35rem; font-size: .82rem; }
+}
+@media (max-width: 350px) { .motion-grid { grid-template-columns: 1fr; max-width: 260px; } }
