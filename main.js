@@ -4,6 +4,7 @@
 /* Language switch: in-place translation, no page reload or tracking calls. */
 const english = {
   "Πλήρης οθόνη": "Full screen",
+  "Προβολή βίντεο": "Video viewer",
   "Μικρές στιγμές στο Cherry": "Little moments at Cherry",
   "Πίσω από τον πάγκο": "Behind the counter",
   "Στιγμές στη γειτονιά": "Around the neighbourhood",
@@ -418,29 +419,52 @@ function renderEventLists() {
 initLanguageSwitch();
 renderEventLists();
 
-/* Explicit fullscreen controls, with a direct video link for older/mobile browsers. */
+
+/* A viewport-sized, accessible player even when browser fullscreen is unavailable. */
 const motionVideos = Array.from(document.querySelectorAll(".motion-card video"));
+const motionViewer = document.querySelector("#motion-viewer");
+let activeMotion = null;
+let motionPlaceholder = null;
+let motionTrigger = null;
 motionVideos.forEach((video) => {
   video.addEventListener("play", () => {
     motionVideos.forEach((other) => { if (other !== video) other.pause(); });
   });
   const link = video.closest(".motion-card").querySelector(".motion-fullscreen");
-  if (!link) return;
+  if (!link || !motionViewer || typeof motionViewer.showModal !== "function") return;
   link.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (document.fullscreenEnabled && typeof video.requestFullscreen === "function") {
-      event.preventDefault();
-      video.play().catch(() => {});
-      video.requestFullscreen().catch(() => {
-        video.pause();
-        window.location.assign(link.href);
-      });
-    } else if (typeof video.webkitEnterFullscreen === "function" && video.readyState > 0) {
-      try {
-        video.webkitEnterFullscreen();
-        event.preventDefault();
-        video.play().catch(() => {});
-      } catch (_) { /* The direct media link remains available. */ }
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || motionViewer.open) return;
+    event.preventDefault();
+    motionPlaceholder = document.createElement("div");
+    motionPlaceholder.className = "motion-placeholder";
+    video.before(motionPlaceholder);
+    activeMotion = video;
+    motionTrigger = link;
+    motionViewer.querySelector(".motion-viewer__player").appendChild(video);
+    motionViewer.showModal();
+    document.documentElement.classList.add("motion-expanded");
+    video.play().catch(() => {});
+    if (document.fullscreenEnabled && typeof motionViewer.requestFullscreen === "function") {
+      motionViewer.requestFullscreen().catch(() => {});
     }
   });
 });
+if (motionViewer) {
+  function closeMotion() {
+    if (document.fullscreenElement === motionViewer) document.exitFullscreen().catch(() => {});
+    motionViewer.close();
+  }
+  motionViewer.querySelector(".motion-viewer__close").addEventListener("click", closeMotion);
+  motionViewer.addEventListener("cancel", (event) => { event.preventDefault(); closeMotion(); });
+  motionViewer.addEventListener("close", () => {
+    if (activeMotion && motionPlaceholder) {
+      activeMotion.pause();
+      motionPlaceholder.replaceWith(activeMotion);
+    }
+    activeMotion = null;
+    motionPlaceholder = null;
+    document.documentElement.classList.remove("motion-expanded");
+    motionTrigger?.focus({ preventScroll: true });
+    motionTrigger = null;
+  });
+}

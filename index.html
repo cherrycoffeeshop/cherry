@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261231-sound" />
+  <link rel="stylesheet" href="style.css?v=20261231-fullscreen" />
 </head>
 <body>
 
@@ -188,6 +188,11 @@
     </div>
   </section>
 
+  <dialog class="motion-viewer" id="motion-viewer" aria-label="Προβολή βίντεο">
+    <button class="motion-viewer__close" type="button" aria-label="Κλείσιμο">×</button>
+    <div class="motion-viewer__player"></div>
+  </dialog>
+
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
@@ -225,6 +230,6 @@
     <span class="lightbox__counter" aria-hidden="true"></span>
   </div>
 
-  <script src="main.js?v=20261231-sound"></script>
+  <script src="main.js?v=20261231-fullscreen"></script>
 </body>
 </html>
