@@ -3,6 +3,18 @@
 
 /* Language switch: in-place translation, no page reload or tracking calls. */
 const english = {
+  "Ωράριο λειτουργίας": "Opening hours",
+  "Δευτέρα – Παρασκευή": "Monday – Friday",
+  "Σάββατο": "Saturday",
+  "Κυριακή": "Sunday",
+  "Μια γωνιά της γειτονιάς": "A little neighbourhood spot",
+  "Στο Cherry, στη Φορμίωνος, ο καφές είναι η αφορμή για να συναντηθούμε. Specialty coffee, γλυκές και αλμυρές γεύσεις, τέχνη και παρέες — μια μικρή στάση στο Παγκράτι που γίνεται μέρος της καθημερινότητάς μας.": "At Cherry, on Formionos Street, coffee brings us together. Specialty coffee, sweet and savoury bites, art and friendly faces — a little stop in Pangrati that becomes part of our everyday lives.",
+  "Φωτογραφίες του Cherry": "Photos of Cherry",
+  "Προηγούμενη φωτογραφία": "Previous photo",
+  "Επόμενη φωτογραφία": "Next photo",
+  "Αυτόματη εναλλαγή": "Auto-play",
+  "Καφές με latte art": "Coffee with latte art",
+
   "Πλήρης οθόνη": "Full screen",
   "Προβολή βίντεο": "Video viewer",
   "Μικρές στιγμές στο Cherry": "Little moments at Cherry",
@@ -418,6 +430,70 @@ function renderEventLists() {
 
 initLanguageSwitch();
 renderEventLists();
+
+/* A photo carousel with optional auto-play, arrows and touch gestures. */
+function initHeroCarousel() {
+  const panel = document.querySelector(".hero__panel--photo");
+  if (!panel) return;
+  const photos = Array.from(panel.querySelectorAll(".hero__slides img"));
+  const controls = panel.querySelector(".hero__controls");
+  if (!controls || photos.length < 2) return;
+  const play = controls.querySelector(".hero__play");
+  const count = controls.querySelector(".hero__count");
+  let active = 0;
+  let timer = null;
+  let playing = false;
+  let startX = null;
+  let startY = null;
+  function show(index) {
+    active = (index + photos.length) % photos.length;
+    photos.forEach((photo, i) => {
+      photo.classList.toggle("is-active", i === active);
+      if (i === active) photo.removeAttribute("aria-hidden");
+      else photo.setAttribute("aria-hidden", "true");
+    });
+    count.textContent = (active + 1) + " / " + photos.length;
+  }
+  function setPlaying(next) {
+    playing = next;
+    clearInterval(timer);
+    timer = null;
+    play.setAttribute("aria-pressed", String(playing));
+    play.querySelector("span").textContent = playing ? "Ⅱ" : "▶";
+    if (playing) timer = setInterval(() => {
+      if (!document.hidden) show(active + 1);
+    }, 6500);
+  }
+  function move(delta) {
+    setPlaying(false);
+    show(active + delta);
+  }
+  controls.querySelector(".hero__prev").addEventListener("click", () => move(-1));
+  controls.querySelector(".hero__next").addEventListener("click", () => move(1));
+  play.addEventListener("click", () => setPlaying(!playing));
+  controls.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  panel.addEventListener("touchstart", (event) => {
+    if (event.target.closest("button")) return;
+    startX = event.changedTouches[0].clientX;
+    startY = event.changedTouches[0].clientY;
+  }, { passive: true });
+  panel.addEventListener("touchend", (event) => {
+    if (startX === null) return;
+    const dx = event.changedTouches[0].clientX - startX;
+    const dy = event.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+    startX = startY = null;
+  }, { passive: true });
+  panel.addEventListener("touchcancel", () => { startX = startY = null; });
+  controls.hidden = false;
+  setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+initHeroCarousel();
 
 
 /* A viewport-sized, accessible player even when browser fullscreen is unavailable. */

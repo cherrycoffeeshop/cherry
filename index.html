@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261231-fullscreen" />
+  <link rel="stylesheet" href="style.css?v=20261231-hours-carousel" />
 </head>
 <body>
 
@@ -54,10 +54,23 @@
       </div>
     </div>
     <div class="hero__panel hero__panel--photo">
-      <div class="hero__slides" aria-hidden="true">
-        <img src="img/coffee-latte.webp" alt="" fetchpriority="high" />
-        <img src="img/drinks-bench.jpg" alt="" />
-        <img src="img/cherry-evening.webp" alt="" />
+      <div class="hero__slides" role="group" aria-label="Φωτογραφίες του Cherry">
+        <img src="img/coffee-latte.webp" alt="Καφές με latte art" style="object-position:center 47%" class="is-active" fetchpriority="high" />
+        <img src="img/drinks-bench.jpg" alt="Freddo, matcha και ένα κομμάτι κέικ στο παγκάκι έξω από το Cherry" style="object-position:center" aria-hidden="true" loading="lazy" decoding="async" />
+        <img src="img/cherry-evening.webp" alt="Η φωτισμένη πρόσοψη του Cherry στη Φορμίωνος" style="object-position:center 55%" aria-hidden="true" loading="lazy" decoding="async" />
+        <img src="img/cherry-friends.webp" alt="Φίλοι σε μια ηλιόλουστη στιγμή έξω από το Cherry" style="object-position:center 45%" aria-hidden="true" loading="lazy" decoding="async" />
+        <img src="img/cherry-interior.webp" alt="Ο πάγκος, η βιτρίνα με γλυκά και το φωτεινό σήμα του Cherry" style="object-position:center 62%" aria-hidden="true" loading="lazy" decoding="async" />
+        <img src="img/iced-coffee.webp" alt="Παγωμένος καφές με πάγο σε ποτήρι" style="object-position:center" aria-hidden="true" loading="lazy" decoding="async" />
+        <img src="img/fresh-cookies.webp" alt="Cookies σε ταψιά" style="object-position:center" aria-hidden="true" loading="lazy" decoding="async" />
+        <img src="img/cherry-neighbourhood.webp" alt="Στιγμές έξω από το μαγαζί κάτω από τα δέντρα" style="object-position:center 45%" aria-hidden="true" loading="lazy" decoding="async" />
+      </div>
+      <div class="hero__controls" hidden>
+        <button class="hero__prev" type="button" aria-label="Προηγούμενη φωτογραφία">‹</button>
+        <button class="hero__next" type="button" aria-label="Επόμενη φωτογραφία">›</button>
+        <div class="hero__playback">
+          <span class="hero__count" aria-hidden="true">1 / 8</span>
+          <button class="hero__play" type="button" aria-label="Αυτόματη εναλλαγή" aria-pressed="false"><span aria-hidden="true">▶</span></button>
+        </div>
       </div>
       <span class="hero__chip" aria-hidden="true">τσέρι</span>
     </div>
@@ -70,6 +83,23 @@
       <span>Espresso</span><span>Freddo Espresso</span><span>Hand Brew</span><span>Cappuccino</span><span>Freddo Cappuccino</span><span>Latte</span><span>Flat White</span><span>Ελληνικός καφές</span><span>Βρώμη &amp; Αμύγδαλο</span><span>Matcha</span><span>Τσάι</span>
     </div>
   </div>
+
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <h2>Μια γωνιά της γειτονιάς</h2>
+        <p>Στο Cherry, στη Φορμίωνος, ο καφές είναι η αφορμή για να συναντηθούμε. Specialty coffee, γλυκές και αλμυρές γεύσεις, τέχνη και παρέες — μια μικρή στάση στο Παγκράτι που γίνεται μέρος της καθημερινότητάς μας.</p>
+      </div>
+      <div class="about-hours">
+        <h2>Ωράριο λειτουργίας</h2>
+        <dl class="opening-hours">
+              <div><dt>Δευτέρα – Παρασκευή</dt><dd>07:00–17:00</dd></div>
+              <div><dt>Σάββατο</dt><dd>08:00–17:00</dd></div>
+              <div><dt>Κυριακή</dt><dd>09:00–17:00</dd></div>
+            </dl>
+      </div>
+    </div>
+  </section>
 
   <section class="taste-section" id="coffee">
     <div class="container">
@@ -210,6 +240,14 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </a>
         </div>
+        <div class="footer__hours">
+          <h2>Ωράριο λειτουργίας</h2>
+          <dl class="opening-hours">
+              <div><dt>Δευτέρα – Παρασκευή</dt><dd>07:00–17:00</dd></div>
+              <div><dt>Σάββατο</dt><dd>08:00–17:00</dd></div>
+              <div><dt>Κυριακή</dt><dd>09:00–17:00</dd></div>
+            </dl>
+        </div>
         <a href="index.html" class="footer__logo" aria-label="Cherry Coffeeshop">
           <img src="assets/Cherry_logo.svg" alt="Λογότυπο Cherry" />
         </a>
@@ -230,6 +268,6 @@
     <span class="lightbox__counter" aria-hidden="true"></span>
   </div>
 
-  <script src="main.js?v=20261231-fullscreen"></script>
+  <script src="main.js?v=20261231-hours-carousel"></script>
 </body>
 </html>
