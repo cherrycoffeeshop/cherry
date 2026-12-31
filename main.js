@@ -3,6 +3,7 @@
 
 /* Language switch: in-place translation, no page reload or tracking calls. */
 const english = {
+  "Πλήρης οθόνη": "Full screen",
   "Μικρές στιγμές στο Cherry": "Little moments at Cherry",
   "Πίσω από τον πάγκο": "Behind the counter",
   "Στιγμές στη γειτονιά": "Around the neighbourhood",
@@ -416,3 +417,30 @@ function renderEventLists() {
 
 initLanguageSwitch();
 renderEventLists();
+
+/* Explicit fullscreen controls, with a direct video link for older/mobile browsers. */
+const motionVideos = Array.from(document.querySelectorAll(".motion-card video"));
+motionVideos.forEach((video) => {
+  video.addEventListener("play", () => {
+    motionVideos.forEach((other) => { if (other !== video) other.pause(); });
+  });
+  const link = video.closest(".motion-card").querySelector(".motion-fullscreen");
+  if (!link) return;
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (document.fullscreenEnabled && typeof video.requestFullscreen === "function") {
+      event.preventDefault();
+      video.play().catch(() => {});
+      video.requestFullscreen().catch(() => {
+        video.pause();
+        window.location.assign(link.href);
+      });
+    } else if (typeof video.webkitEnterFullscreen === "function" && video.readyState > 0) {
+      try {
+        video.webkitEnterFullscreen();
+        event.preventDefault();
+        video.play().catch(() => {});
+      } catch (_) { /* The direct media link remains available. */ }
+    }
+  });
+});

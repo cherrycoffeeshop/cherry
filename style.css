@@ -1194,3 +1194,11 @@ h1, h2, h3, h4 {
   .motion-card figcaption { padding: .8rem .35rem; font-size: .82rem; }
 }
 @media (max-width: 350px) { .motion-grid { grid-template-columns: 1fr; max-width: 260px; } }
+
+.motion-card figcaption { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+.motion-fullscreen { display: inline-flex; gap: .4rem; align-items: center; justify-content: center; min-height: 44px; padding: .55rem .85rem; border: 1px solid var(--teal-deep); border-radius: 999px; font-size: .88rem; font-weight: 700; text-decoration: none; color: var(--teal-deep); }
+.motion-fullscreen:hover, .motion-fullscreen:focus-visible { background: var(--teal-deep); color: var(--white); }
+.motion-fullscreen span[aria-hidden] { font-size: 1.2em; line-height: 1; }
+.motion-card video:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: #000; }
+.motion-card video:-webkit-full-screen { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: #000; }
+@media (max-width: 640px) { .motion-fullscreen { font-size: .76rem; padding-inline: .5rem; } }
