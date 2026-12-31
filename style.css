@@ -1111,3 +1111,47 @@ h1, h2, h3, h4 {
     transition-duration: 0.001ms !important;
   }
 }
+
+
+/* Language switch — compact, accessible, in the existing palette. */
+.language-switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 2px;
+  margin-left: .4rem;
+  border: 1px solid rgba(49, 90, 95, .25);
+  border-radius: 999px;
+  background: var(--paper);
+  gap: 2px;
+}
+.language-switch button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--teal-deep);
+  font: 700 .78rem/1 var(--font-body);
+  min-width: 39px;
+  min-height: 36px;
+  padding: 0 .4rem;
+  cursor: pointer;
+}
+.language-switch button[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--teal-deep);
+}
+.language-switch button:focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .language-switch { margin-left: .1rem; }
+  .language-switch button { min-width: 36px; min-height: 36px; }
+  .navbar__logo { flex: 0 1 auto; min-width: 0; }
+  .navbar__links { flex: 0 0 auto; }
+}
+@media (max-width: 360px) {
+  .navbar__link { padding-inline: .4rem; }
+  .navbar__logo img { height: 34px; }
+}
